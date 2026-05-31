@@ -1,0 +1,1 @@
+Eae, se você esta lendo isso é porque eu consegui publicar esta ficha de RPG para jogar com os meus amigos. Caso eu venha a passar isso a diante para jogadores futuros, tipo alguém que tenha se interessado, saiba que eu fiz isso tudo com grande amor ao sistemas de RPG ao todo.
