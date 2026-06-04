@@ -5528,12 +5528,6 @@ textarea {
   border-color: rgba(255, 54, 45, 0.96);
 }
 
-.attack-card.has-roll .attack-card-body,
-.attack-card.has-roll .attack-roll-button {
-  opacity: 0.14;
-  filter: blur(0.4px);
-}
-
 .attack-empty {
   display: grid;
   place-items: center;
@@ -6068,6 +6062,807 @@ textarea {
   height: 30px;
 }
 
+/* Global performance settings. */
+.performance-settings-shell {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.performance-gear {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(225, 25, 17, 0.92);
+  background:
+    radial-gradient(circle at 50% 50%, rgba(225, 25, 17, 0.18), transparent 62%),
+    rgba(0, 0, 0, 0.94);
+  color: var(--bone);
+  box-shadow: 0 0 18px rgba(225, 25, 17, 0.24), inset 0 0 18px rgba(0, 0, 0, 0.74);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.performance-gear:hover,
+.performance-gear:focus-visible,
+.performance-gear.is-open {
+  border-color: #ffffff;
+  box-shadow: 0 0 24px rgba(225, 25, 17, 0.42), inset 0 0 18px rgba(0, 0, 0, 0.72);
+  outline: none;
+  transform: translateY(-1px) rotate(8deg);
+}
+
+.performance-gear-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 31%, rgba(242, 240, 235, 0.96) 32% 46%, transparent 47%),
+    conic-gradient(from 0deg, rgba(242, 240, 235, 0.95) 0 10deg, transparent 10deg 35deg, rgba(242, 240, 235, 0.95) 35deg 47deg, transparent 47deg 80deg, rgba(242, 240, 235, 0.95) 80deg 92deg, transparent 92deg 125deg, rgba(242, 240, 235, 0.95) 125deg 137deg, transparent 137deg 170deg, rgba(242, 240, 235, 0.95) 170deg 182deg, transparent 182deg 215deg, rgba(242, 240, 235, 0.95) 215deg 227deg, transparent 227deg 260deg, rgba(242, 240, 235, 0.95) 260deg 272deg, transparent 272deg 305deg, rgba(242, 240, 235, 0.95) 305deg 317deg, transparent 317deg 360deg);
+  filter: drop-shadow(0 0 6px rgba(225, 25, 17, 0.42));
+}
+
+.performance-panel {
+  position: absolute;
+  top: 56px;
+  left: 0;
+  width: min(348px, calc(100vw - 24px));
+  padding: 13px;
+  border: 1px solid rgba(225, 25, 17, 0.88);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(225, 25, 17, 0.18), transparent 42%),
+    linear-gradient(150deg, rgba(18, 0, 0, 0.98), rgba(0, 0, 0, 0.96));
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.72), 0 0 24px rgba(225, 25, 17, 0.2);
+  pointer-events: auto;
+  animation: performance-panel-in 180ms ease both;
+}
+
+.performance-panel-header,
+.performance-panel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.performance-panel-header {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(225, 25, 17, 0.34);
+}
+
+.performance-panel-header span,
+.performance-panel-footer span {
+  display: block;
+  color: rgba(225, 25, 17, 0.95);
+  font-family: var(--display);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+}
+
+.performance-panel-header strong {
+  display: block;
+  color: var(--bone);
+  font-family: var(--hand);
+  font-size: 1.32rem;
+  font-style: italic;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(255, 255, 255, 0.12);
+}
+
+.performance-panel-header button {
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(225, 25, 17, 0.58);
+  background: rgba(0, 0, 0, 0.72);
+  color: var(--bone);
+  cursor: pointer;
+}
+
+.performance-device-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.performance-device-tabs button,
+.performance-profile-card {
+  border: 1px solid rgba(198, 18, 10, 0.58);
+  background: rgba(0, 0, 0, 0.62);
+  color: rgba(242, 240, 235, 0.82);
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.performance-device-tabs button {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 2px 8px;
+  min-height: 58px;
+  padding: 8px;
+  text-align: left;
+}
+
+.performance-device-icon {
+  position: relative;
+  grid-row: 1 / 3;
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(242, 240, 235, 0.58);
+}
+
+.performance-device-icon::before,
+.performance-device-icon::after {
+  content: "";
+  position: absolute;
+  border: 1px solid currentColor;
+}
+
+.performance-device-icon.icon-pc::before {
+  inset: 4px 3px 7px;
+}
+
+.performance-device-icon.icon-pc::after {
+  left: 6px;
+  right: 6px;
+  bottom: 3px;
+  height: 2px;
+}
+
+.performance-device-icon.icon-mobile {
+  width: 18px;
+  margin-left: 3px;
+  border-radius: 6px;
+}
+
+.performance-device-icon.icon-mobile::before {
+  left: 6px;
+  right: 6px;
+  bottom: 3px;
+  height: 1px;
+}
+
+.performance-device-icon.icon-mobile::after {
+  display: none;
+}
+
+.performance-device-tabs strong,
+.performance-profile-card strong {
+  color: var(--bone);
+  font-family: var(--display);
+  font-size: 0.82rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.performance-device-tabs small,
+.performance-profile-card small {
+  color: rgba(242, 240, 235, 0.56);
+  font-family: var(--hand);
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
+.performance-device-tabs button:hover,
+.performance-device-tabs button:focus-visible,
+.performance-profile-card:hover,
+.performance-profile-card:focus-visible,
+.performance-device-tabs button.is-active,
+.performance-profile-card.is-active {
+  border-color: rgba(255, 54, 45, 0.96);
+  box-shadow: 0 0 16px rgba(225, 25, 17, 0.22);
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.performance-device-tabs button.is-active,
+.performance-profile-card.is-active {
+  background:
+    linear-gradient(90deg, rgba(225, 25, 17, 0.16), rgba(225, 25, 17, 0.28), rgba(225, 25, 17, 0.12)),
+    rgba(0, 0, 0, 0.76);
+}
+
+.performance-profile-list {
+  display: grid;
+  gap: 8px;
+}
+
+.performance-profile-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px;
+  text-align: left;
+}
+
+.performance-profile-card.is-danger {
+  border-color: rgba(189, 73, 34, 0.72);
+}
+
+.performance-profile-mark,
+.performance-current-mark,
+.performance-danger-mark {
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(225, 25, 17, 0.78);
+  background:
+    radial-gradient(circle, rgba(225, 25, 17, 0.22), transparent 66%),
+    rgba(0, 0, 0, 0.82);
+  color: #ffffff;
+  font-family: var(--display);
+}
+
+.performance-profile-mark {
+  width: 36px;
+  height: 36px;
+  line-height: 1;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.performance-current-mark {
+  width: 24px;
+  height: 24px;
+  margin-right: 6px;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.performance-panel-footer {
+  justify-content: flex-start;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(225, 25, 17, 0.26);
+}
+
+.performance-danger-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(177, 15, 8, 0.26), rgba(0, 0, 0, 0.94) 58%),
+    rgba(0, 0, 0, 0.84);
+  pointer-events: auto;
+}
+
+.performance-danger-modal {
+  width: min(620px, 100%);
+  padding: 22px;
+  border: 1px solid rgba(255, 30, 24, 0.98);
+  background:
+    linear-gradient(180deg, rgba(72, 0, 0, 0.96), rgba(0, 0, 0, 0.98)),
+    #070000;
+  box-shadow:
+    0 0 38px rgba(255, 24, 18, 0.42),
+    0 24px 70px rgba(0, 0, 0, 0.86),
+    inset 0 0 24px rgba(255, 30, 24, 0.14);
+  text-align: center;
+  animation: performance-danger-in 220ms ease both;
+}
+
+.performance-danger-mark {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 12px;
+  border-color: rgba(255, 30, 24, 0.98);
+  color: #ff2a22;
+  font-size: 2rem;
+  box-shadow: 0 0 22px rgba(255, 30, 24, 0.34);
+}
+
+.performance-danger-modal h2 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-family: var(--display);
+  font-size: clamp(1.7rem, 4vw, 2.6rem);
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(255, 30, 24, 0.62);
+}
+
+.performance-danger-modal p {
+  margin: 0 auto 18px;
+  max-width: 52ch;
+  color: rgba(242, 240, 235, 0.9);
+  font-size: 1.12rem;
+  line-height: 1.45;
+}
+
+.performance-danger-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.performance-danger-actions button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(225, 25, 17, 0.74);
+  color: #ffffff;
+  font-family: var(--display);
+  cursor: pointer;
+}
+
+.danger-cancel-button {
+  background: rgba(0, 0, 0, 0.78);
+}
+
+.danger-confirm-button {
+  background:
+    linear-gradient(90deg, rgba(225, 25, 17, 0.36), rgba(120, 0, 0, 0.92)),
+    #1a0000;
+  box-shadow: 0 0 18px rgba(225, 25, 17, 0.28);
+}
+
+@keyframes performance-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes performance-danger-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+body.performance-mobile .page-shell {
+  width: min(100% - 8px, 1180px);
+}
+
+body.performance-mobile .tab-bar {
+  justify-content: flex-start;
+  overflow-x: auto;
+  padding-left: 54px;
+}
+
+body.performance-mobile .tab-button {
+  min-width: 154px;
+}
+
+body.performance-mobile .performance-panel {
+  width: min(340px, calc(100vw - 18px));
+}
+
+body.performance-normal::before {
+  opacity: 0.52;
+}
+
+body.performance-normal .sheet-page {
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.64),
+    inset 0 0 42px rgba(177, 15, 8, 0.05);
+}
+
+body.performance-normal .sheet-page::before {
+  opacity: 0.42;
+}
+
+body.performance-normal .sigil-watermark,
+body.performance-normal .corner::after {
+  opacity: 0.36;
+}
+
+body.performance-positive *,
+body.performance-positive *::before,
+body.performance-positive *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0ms !important;
+}
+
+body.performance-positive::before {
+  opacity: 0.18;
+}
+
+body.performance-positive .tab-bar,
+body.performance-positive .sheet-page,
+body.performance-positive .character-card,
+body.performance-positive .inventory-item-card,
+body.performance-positive .item-detail-modal,
+body.performance-positive .dice-history-panel,
+body.performance-positive .skill-roll-popup,
+body.performance-positive .performance-panel {
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+
+body.performance-positive .sheet-page {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 31px, rgba(177, 15, 8, 0.018) 31px 32px),
+    #040404;
+}
+
+body.performance-positive .sheet-page::before,
+body.performance-positive .sheet-page::after,
+body.performance-positive .sigil-watermark,
+body.performance-positive .corner::after,
+body.performance-positive .roll-die-chip.is-kokusen::before,
+body.performance-positive .roll-die-chip.is-kokusen::after {
+  display: none !important;
+}
+
+body.performance-positive .meter-fill,
+body.performance-positive .meter-thumb,
+body.performance-positive .roll-die-chip,
+body.performance-positive .node-icon {
+  filter: none !important;
+  box-shadow: none !important;
+}
+
+body.performance-joao *,
+body.performance-joao *::before,
+body.performance-joao *::after {
+  animation: none !important;
+  transition: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+}
+
+body.performance-joao {
+  background: #000 !important;
+}
+
+body.performance-joao::before,
+body.performance-joao .sheet-page::before,
+body.performance-joao .sheet-page::after,
+body.performance-joao .corner,
+body.performance-joao .center-mark,
+body.performance-joao .rule-mark,
+body.performance-joao .sigil-watermark,
+body.performance-joao .character-card-ornament,
+body.performance-joao .portrait-sigil,
+body.performance-joao .item-card-sigil,
+body.performance-joao .node-icon,
+body.performance-joao .roll-die-chip.is-kokusen::before,
+body.performance-joao .roll-die-chip.is-kokusen::after {
+  display: none !important;
+}
+
+body.performance-joao .sheet-page,
+body.performance-joao .character-home-frame,
+body.performance-joao .performance-panel,
+body.performance-joao .item-detail-modal,
+body.performance-joao .dice-history-panel,
+body.performance-joao .skill-roll-popup {
+  background: #030303 !important;
+  border-color: #8b100b !important;
+  outline: none !important;
+}
+
+body.performance-joao .sheet-page input,
+body.performance-joao .sheet-page textarea,
+body.performance-joao .tab-button,
+body.performance-joao .attack-card,
+body.performance-joao .inventory-item-card,
+body.performance-joao .character-card,
+body.performance-joao .meter-track,
+body.performance-joao .roll-die-chip {
+  background: #050505 !important;
+  border-color: #7a0b07 !important;
+  color: #f2f0eb !important;
+}
+
+body.performance-joao .meter-fill,
+body.performance-joao .meter-thumb {
+  background: #8b100b !important;
+  border-color: #8b100b !important;
+}
+
+body.performance-joao .triad-lines,
+body.performance-joao .attack-card-image,
+body.performance-joao .item-modal-image,
+body.performance-joao .character-portrait {
+  opacity: 0.64;
+}
+
+body.performance-joao .performance-gear {
+  background: #050505 !important;
+}
+
+@media (max-width: 560px) {
+  .performance-settings-shell {
+    top: 8px;
+    left: 8px;
+  }
+
+  .performance-gear {
+    width: 42px;
+    height: 42px;
+  }
+
+  .performance-panel {
+    top: 50px;
+    padding: 10px;
+  }
+
+  .performance-profile-card {
+    grid-template-columns: 36px minmax(0, 1fr);
+  }
+}
+
+/* Extravagance pass: stronger neon bars, full-length light sweeps, and richer sheet motion. */
+body:not(.performance-positive):not(.performance-joao) .sheet-page {
+  box-shadow:
+    0 26px 86px rgba(0, 0, 0, 0.78),
+    0 0 34px rgba(225, 25, 17, 0.14),
+    0 0 76px rgba(225, 25, 17, 0.08),
+    inset 0 0 96px rgba(177, 15, 8, 0.12);
+}
+
+body:not(.performance-positive):not(.performance-joao) .sheet-page::before {
+  background:
+    radial-gradient(circle at 18% 21%, transparent 0 1px, rgba(255, 255, 255, 0.04) 1px 2px, transparent 2px 6px),
+    radial-gradient(circle at 79% 66%, transparent 0 1px, rgba(225, 25, 17, 0.052) 1px 2px, transparent 2px 6px),
+    radial-gradient(circle at 50% 50%, rgba(225, 25, 17, 0.055), transparent 56%);
+  background-size: 19px 19px, 23px 23px, 100% 100%;
+}
+
+body:not(.performance-positive):not(.performance-joao) .sheet-page::after {
+  background:
+    linear-gradient(90deg, rgba(225, 25, 17, 0.16) 0 1px, transparent 1px calc(100% - 1px), rgba(225, 25, 17, 0.16) calc(100% - 1px)),
+    linear-gradient(0deg, rgba(225, 25, 17, 0.16) 0 1px, transparent 1px calc(100% - 1px), rgba(225, 25, 17, 0.16) calc(100% - 1px)),
+    radial-gradient(circle at 50% 0%, rgba(225, 25, 17, 0.08), transparent 30%);
+}
+
+body:not(.performance-positive):not(.performance-joao) .title-with-rule h1,
+body:not(.performance-positive):not(.performance-joao) .title-with-rule h2,
+body:not(.performance-positive):not(.performance-joao) .brand-block h1 {
+  text-shadow:
+    2px 2px 0 #000,
+    0 0 14px rgba(255, 255, 255, 0.18),
+    0 0 28px rgba(225, 25, 17, 0.12);
+}
+
+body:not(.performance-positive):not(.performance-joao) .tab-button {
+  position: relative;
+  overflow: hidden;
+}
+
+body:not(.performance-positive):not(.performance-joao) .tab-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 0 32%, rgba(255, 255, 255, 0.13) 47%, transparent 62% 100%);
+  opacity: 0.75;
+  pointer-events: none;
+  transform: translateX(-140%);
+  animation: tab-blood-sweep 5.8s ease-in-out infinite;
+}
+
+body:not(.performance-positive):not(.performance-joao) .tab-button:nth-child(2)::after {
+  animation-delay: -1.8s;
+}
+
+body:not(.performance-positive):not(.performance-joao) .tab-button:nth-child(3)::after {
+  animation-delay: -3.4s;
+}
+
+body:not(.performance-positive):not(.performance-joao) .attack-card,
+body:not(.performance-positive):not(.performance-joao) .inventory-item-card,
+body:not(.performance-positive):not(.performance-joao) .character-card {
+  box-shadow:
+    inset 0 0 18px rgba(0, 0, 0, 0.76),
+    0 0 16px rgba(225, 25, 17, 0.1);
+}
+
+body:not(.performance-positive):not(.performance-joao) .attack-card:hover,
+body:not(.performance-positive):not(.performance-joao) .inventory-item-card:hover,
+body:not(.performance-positive):not(.performance-joao) .character-card:hover {
+  box-shadow:
+    inset 0 0 22px rgba(0, 0, 0, 0.72),
+    0 0 24px rgba(225, 25, 17, 0.22),
+    0 0 42px rgba(225, 25, 17, 0.1);
+}
+
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .meter-track,
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .body-board .meter-track {
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--meter-color) 72%, rgba(198, 18, 10, 0.45));
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 45%, rgba(0, 0, 0, 0.28)),
+    rgba(0, 0, 0, 0.92);
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.86),
+    0 0 14px color-mix(in srgb, var(--meter-color) 36%, transparent);
+}
+
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .meter-track::after,
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .body-board .meter-track::after {
+  content: "";
+  position: absolute;
+  top: var(--meter-main-top);
+  left: 0;
+  right: 0;
+  height: var(--meter-main-height);
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 12% 50%, color-mix(in srgb, var(--meter-color) 70%, transparent) 0 1px, transparent 2px),
+    radial-gradient(circle at 48% 50%, color-mix(in srgb, var(--meter-color) 58%, transparent) 0 1px, transparent 2px),
+    radial-gradient(circle at 84% 50%, color-mix(in srgb, var(--meter-color) 64%, transparent) 0 1px, transparent 2px);
+  opacity: 0.38;
+  pointer-events: none;
+  animation: meter-spark-drift 2.8s linear infinite;
+}
+
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .meter-fill,
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .body-board .meter-fill {
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--meter-color) 42%, #ffffff 58%) 0%, var(--meter-color) 36%, color-mix(in srgb, var(--meter-color) 78%, #ffffff 22%) 64%, color-mix(in srgb, var(--meter-color) 68%, #000000 32%) 100%),
+    var(--meter-color);
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--meter-color) 92%, transparent),
+    0 0 42px color-mix(in srgb, var(--meter-color) 58%, transparent),
+    inset 0 0 10px rgba(255, 255, 255, 0.32);
+  animation: meter-neon-pulse 2.35s ease-in-out infinite;
+}
+
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .meter-fill::before,
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .body-board .meter-fill::before {
+  content: "";
+  position: absolute;
+  top: -90%;
+  bottom: -90%;
+  left: -88%;
+  width: 74%;
+  background:
+    linear-gradient(104deg, transparent 0 18%, rgba(255, 255, 255, 0.24) 34%, rgba(255, 255, 255, 0.92) 49%, rgba(255, 255, 255, 0.2) 64%, transparent 82% 100%);
+  filter: blur(0.4px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(0) skewX(-16deg);
+  animation: meter-light-travel 2.25s cubic-bezier(0.22, 0.72, 0.18, 1) infinite;
+}
+
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .meter-fill::after,
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .body-board .meter-fill::after {
+  inset: -55% 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 16px, rgba(255, 255, 255, 0.12) 17px 18px, transparent 19px 34px);
+  opacity: 0.2;
+  transform: none;
+  animation: meter-liquid-flicker 3.2s ease-in-out infinite;
+}
+
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .meter-row:hover .meter-fill::before,
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .meter-track:has(.meter-range:active) .meter-fill::before {
+  animation-duration: 1.05s;
+}
+
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .meter-row:hover .meter-fill::after,
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .meter-track:has(.meter-range:active) .meter-fill::after {
+  opacity: 0.32;
+  animation: meter-liquid-flicker 1.4s ease-in-out infinite;
+}
+
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .meter-thumb,
+body:not(.performance-positive):not(.performance-joao) .attributes-sheet .body-board .meter-thumb {
+  box-shadow:
+    0 0 18px color-mix(in srgb, var(--meter-color) 94%, transparent),
+    0 0 34px color-mix(in srgb, var(--meter-color) 64%, transparent),
+    inset 0 0 7px rgba(255, 255, 255, 0.5);
+}
+
+body:not(.performance-positive):not(.performance-joao) .roll-die-chip:not(.is-critical):not(.is-disaster):not(.is-kokusen) {
+  animation:
+    die-spin 480ms ease,
+    die-ember-breathe 2.7s ease-in-out infinite;
+}
+
+@keyframes tab-blood-sweep {
+  0%,
+  38% {
+    transform: translateX(-140%);
+  }
+
+  68% {
+    transform: translateX(140%);
+  }
+
+  100% {
+    transform: translateX(140%);
+  }
+}
+
+@keyframes meter-light-travel {
+  0% {
+    opacity: 0;
+    transform: translateX(0) skewX(-16deg);
+  }
+
+  9% {
+    opacity: 0.92;
+  }
+
+  72% {
+    opacity: 0.98;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(318%) skewX(-16deg);
+  }
+}
+
+@keyframes meter-neon-pulse {
+  0%,
+  100% {
+    filter: saturate(1.1) brightness(1.06);
+  }
+
+  50% {
+    filter: saturate(1.42) brightness(1.22);
+  }
+}
+
+@keyframes meter-liquid-flicker {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: translateX(-8%);
+  }
+
+  50% {
+    opacity: 0.32;
+    transform: translateX(8%);
+  }
+}
+
+@keyframes meter-spark-drift {
+  from {
+    background-position: 0 0, 0 0, 0 0;
+  }
+
+  to {
+    background-position: 90px 0, 120px 0, 150px 0;
+  }
+}
+
+@keyframes die-ember-breathe {
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px rgba(57, 167, 255, 0.2),
+      inset 0 0 8px rgba(255, 255, 255, 0.08);
+  }
+
+  50% {
+    box-shadow:
+      0 0 13px rgba(57, 167, 255, 0.28),
+      0 0 18px rgba(225, 25, 17, 0.12),
+      inset 0 0 9px rgba(255, 255, 255, 0.12);
+  }
+}
+
   </style>
 </head>
 <body>
@@ -6545,23 +7340,6 @@ function rollSkillCheck({ attributes, skill, skillState, source }) {
   };
 }
 
-function rollDamageDice({ die, quantity, weaponName }) {
-  const safeDie = damageDieOptions.includes(Number(die)) ? Number(die) : 6;
-  const safeQuantity = clampNumber(quantity, 1, 20);
-  const results = Array.from({ length: safeQuantity }, () => Math.floor(Math.random() * safeDie) + 1);
-  const total = results.reduce((sum, result) => sum + result, 0);
-
-  return {
-    id: Date.now() + Math.floor(Math.random() * 1000),
-    weaponName: weaponName || "ARMAMENTO",
-    die: safeDie,
-    quantity: safeQuantity,
-    results,
-    total,
-    outcome: "normal"
-  };
-}
-
 function rollWeaponAttackDamage({ attributes, item, skills }) {
   const baseAttackDiceCount = clampNumber(attributes?.corpo, 1, 5);
   const attackSkillLabel = item?.tipoArma === "fogo" ? "Disparo" : "Combate Bruto";
@@ -6653,6 +7431,34 @@ function getRankBonus(rank) {
   }
 }
 
+function readImageFile(file, { maxSide = 900, quality = 0.86 } = {}) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      const source = reader.result;
+      const image = new Image();
+
+      image.onload = () => {
+        const ratio = Math.min(1, maxSide / Math.max(image.width, image.height));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(image.width * ratio));
+        canvas.height = Math.max(1, Math.round(image.height * ratio));
+
+        const context = canvas.getContext("2d");
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+
+      image.onerror = () => resolve(source);
+      image.src = source;
+    };
+
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
 function SheetChrome({ children, sheetClassName = "" }) {
   return html`
     <div className=${`sheet-page ${sheetClassName}`}>
@@ -6703,7 +7509,7 @@ function CharacterSelect({
   function handlePortraitFile(character, file) {
     if (!file || !file.type.startsWith("image/")) return;
 
-    readPortraitFile(file)
+    readImageFile(file, { maxSide: 900, quality: 0.86 })
       .then((portrait) => {
         onUpdateCharacter(character.id, {
           portrait,
@@ -6895,35 +7701,6 @@ function CharacterSelect({
   `;
 }
 
-function readPortraitFile(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      const source = reader.result;
-      const image = new Image();
-
-      image.onload = () => {
-        const maxSide = 900;
-        const ratio = Math.min(1, maxSide / Math.max(image.width, image.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(image.width * ratio));
-        canvas.height = Math.max(1, Math.round(image.height * ratio));
-
-        const context = canvas.getContext("2d");
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL("image/jpeg", 0.86));
-      };
-
-      image.onerror = () => resolve(source);
-      image.src = source;
-    };
-
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
-}
-
 function useSheetState() {
   const [initialStore] = useState(() => {
     const loadedCharacters = loadCharacters();
@@ -7075,7 +7852,7 @@ function InventorySheet({ state, updateField }) {
   function handleItemImage(index, file) {
     if (!file || !file.type.startsWith("image/")) return;
 
-    readItemImage(file)
+    readImageFile(file, { maxSide: 720, quality: 0.82 })
       .then((imageData) => {
         updateItem(index, "imagem", imageData);
         updateItem(index, "imagemNome", file.name);
@@ -7421,35 +8198,6 @@ function formatRomanNumber(value) {
   }
 
   return output;
-}
-
-function readItemImage(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-
-    reader.onload = () => {
-      const source = reader.result;
-      const image = new Image();
-
-      image.onload = () => {
-        const maxSide = 720;
-        const ratio = Math.min(1, maxSide / Math.max(image.width, image.height));
-        const canvas = document.createElement("canvas");
-        canvas.width = Math.max(1, Math.round(image.width * ratio));
-        canvas.height = Math.max(1, Math.round(image.height * ratio));
-
-        const context = canvas.getContext("2d");
-        context.drawImage(image, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL("image/jpeg", 0.82));
-      };
-
-      image.onerror = () => resolve(source);
-      image.src = source;
-    };
-
-    reader.onerror = reject;
-    reader.readAsDataURL(file);
-  });
 }
 
 let kokusenAudio = null;
@@ -8058,6 +8806,186 @@ function toRoman(value) {
   }
 }
 
+const PERFORMANCE_STORAGE_KEY = "die-glasscheibe-performance-v1";
+const DANGER_MODE_MESSAGE = "Meu amigo, se você precisa ativar isso aqui, eu recomendo que você jogue seu aparelho no lixo imediatamente. Isso realmente vai remover grande parte das coisas legais que o site tem, vai deixar sua experiencia bem horrorosa e não vai entregar o que ela normalmente entregaria. Você tem certeza?";
+
+const performanceDevices = [
+  { id: "pc", label: "PC", detail: "Tela maior" },
+  { id: "mobile", label: "Mobile 🤮🤮🤮", detail: "Celular" }
+];
+
+const performanceProfiles = [
+  {
+    id: "decent",
+    label: "Aparelho Decente",
+    detail: "Tudo no maximo",
+    mark: "D"
+  },
+  {
+    id: "normal",
+    label: "Dispositivo Normal",
+    detail: "Experiencia mediana",
+    mark: "N"
+  },
+  {
+    id: "positive",
+    label: "Produto da Positivo",
+    detail: "Quase sem frescura",
+    mark: "P"
+  },
+  {
+    id: "joao",
+    label: "PC antigo do João",
+    detail: "Modo emergencia",
+    mark: "J",
+    danger: true
+  }
+];
+
+function PerformanceSettings() {
+  const initialSettings = readPerformanceSettings();
+  const [isOpen, setIsOpen] = useState(false);
+  const [device, setDevice] = useState(initialSettings.device);
+  const [profile, setProfile] = useState(initialSettings.profile);
+  const [pendingDangerProfile, setPendingDangerProfile] = useState(null);
+  const activeProfile = performanceProfiles.find((option) => option.id === profile) || performanceProfiles[0];
+
+  useEffect(() => {
+    const body = document.body;
+
+    body.dataset.performanceDevice = device;
+    body.dataset.performanceProfile = profile;
+    body.classList.remove(
+      "performance-decent",
+      "performance-normal",
+      "performance-positive",
+      "performance-joao",
+      "performance-pc",
+      "performance-mobile"
+    );
+    body.classList.add(`performance-${profile}`, `performance-${device}`);
+
+    try {
+      window.localStorage.setItem(PERFORMANCE_STORAGE_KEY, JSON.stringify({ device, profile }));
+    } catch {
+      // Performance settings are cosmetic; the sheet can work without persistence.
+    }
+  }, [device, profile]);
+
+  function requestProfile(nextProfile) {
+    const profileConfig = performanceProfiles.find((option) => option.id === nextProfile);
+
+    if (profileConfig?.danger && profile !== nextProfile) {
+      setPendingDangerProfile(profileConfig);
+      return;
+    }
+
+    setProfile(nextProfile);
+  }
+
+  function confirmDangerProfile() {
+    if (pendingDangerProfile) {
+      setProfile(pendingDangerProfile.id);
+    }
+    setPendingDangerProfile(null);
+  }
+
+  return html`
+    <div className="performance-settings-shell">
+      <button
+        type="button"
+        className=${`performance-gear ${isOpen ? "is-open" : ""}`}
+        onClick=${() => setIsOpen((current) => !current)}
+        aria-expanded=${isOpen}
+        aria-label="Abrir opcoes de desempenho"
+        title="Opcoes de desempenho"
+      >
+        <span className="performance-gear-icon" aria-hidden="true"></span>
+      </button>
+
+      ${isOpen ? html`
+        <aside className="performance-panel" aria-label="Opcoes de desempenho">
+          <header className="performance-panel-header">
+            <div>
+              <span>DIE GLASSCHEIBE</span>
+              <strong>OPCOES</strong>
+            </div>
+            <button type="button" onClick=${() => setIsOpen(false)} aria-label="Fechar opcoes">x</button>
+          </header>
+
+          <div className="performance-device-tabs" role="tablist" aria-label="Tipo de dispositivo">
+            ${performanceDevices.map((option) => html`
+              <button
+                key=${option.id}
+                type="button"
+                className=${device === option.id ? "is-active" : ""}
+                onClick=${() => setDevice(option.id)}
+                aria-pressed=${device === option.id}
+              >
+                <span className=${`performance-device-icon icon-${option.id}`} aria-hidden="true"></span>
+                <strong>${option.label}</strong>
+                <small>${option.detail}</small>
+              </button>
+            `)}
+          </div>
+
+          <div className="performance-profile-list">
+            ${performanceProfiles.map((option) => html`
+              <button
+                key=${option.id}
+                type="button"
+                className=${`performance-profile-card profile-${option.id} ${profile === option.id ? "is-active" : ""} ${option.danger ? "is-danger" : ""}`}
+                onClick=${() => requestProfile(option.id)}
+                aria-pressed=${profile === option.id}
+              >
+                <span className="performance-profile-mark" aria-hidden="true">${option.mark}</span>
+                <span>
+                  <strong>${option.label}</strong>
+                  <small>${option.detail}</small>
+                </span>
+              </button>
+            `)}
+          </div>
+
+          <footer className="performance-panel-footer">
+            <span className="performance-current-mark" aria-hidden="true">${activeProfile.mark}</span>
+            <span>${activeProfile.label}</span>
+          </footer>
+        </aside>
+      ` : null}
+
+      ${pendingDangerProfile ? html`
+        <div className="performance-danger-backdrop" role="presentation">
+          <article className="performance-danger-modal" role="dialog" aria-modal="true" aria-label="Aviso de desempenho extremo">
+            <span className="performance-danger-mark" aria-hidden="true">!</span>
+            <h2>${pendingDangerProfile.label}</h2>
+            <p>${DANGER_MODE_MESSAGE}</p>
+            <div className="performance-danger-actions">
+              <button type="button" className="danger-cancel-button" onClick=${() => setPendingDangerProfile(null)}>
+                CANCELAR
+              </button>
+              <button type="button" className="danger-confirm-button" onClick=${confirmDangerProfile}>
+                ATIVAR MESMO ASSIM
+              </button>
+            </div>
+          </article>
+        </div>
+      ` : null}
+    </div>
+  `;
+}
+
+function readPerformanceSettings() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(PERFORMANCE_STORAGE_KEY) || "{}");
+    const device = performanceDevices.some((option) => option.id === saved.device) ? saved.device : "pc";
+    const profile = performanceProfiles.some((option) => option.id === saved.profile) ? saved.profile : "decent";
+    return { device, profile };
+  } catch {
+    return { device: "pc", profile: "decent" };
+  }
+}
+
 const tabs = [
   { id: "personagens", label: "PERSONAGENS" },
   { id: "atributos", label: "ATRIBUTOS" },
@@ -8120,6 +9048,8 @@ function App() {
 
   return html`
     <div className="page-shell">
+      <${PerformanceSettings} />
+
       ${showSheetNavigation ? html`
         <nav className="tab-bar" aria-label="Abas da ficha">
           ${tabs.map((tab) => html`
